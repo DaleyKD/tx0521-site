@@ -21,7 +21,7 @@
     "fullcalendar": "^7.1.5",
     "ical.js": "^2.2.1",
     "mimetext": "^3.0.28",
-    "temporal-polyfill": "^1.0.8"
+    "temporal-polyfill": "^1.0.9"
   },
   "allowScripts": {
     "esbuild": true,
@@ -31,12 +31,12 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/parser": "^8.72.1",
-    "eslint": "^10.15.0",
-    "eslint-plugin-astro": "^3.2.1",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.14.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.73.0",
-    "wrangler": "^4.166.0"
+    "typescript-eslint": "^8.74.0",
+    "wrangler": "^4.169.1"
   }
 }
