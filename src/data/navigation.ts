@@ -33,6 +33,7 @@ export const navigation: NavItem[] = [
     children: [
       { label: 'The Crossroads Community Church', href: 'https://www.the3c.church', newTab: true },
       { label: 'Trail Life USA', href: 'https://www.traillifeusa.com', newTab: true },
+      { label: 'Trail Life - South Plains Region', href: 'https://tlusa-sp.org/', newTab: true },
       { label: 'Member Login', href: 'https://www.traillifeconnect.com/login', newTab: true },
     ],
   },
