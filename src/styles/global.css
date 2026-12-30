@@ -2,7 +2,8 @@
 
 /* ---- Trail Life USA approved brand palette (2024 Brand Standards & Style Guide) ----
    Kept deliberately narrow: red + brown do the work of accent/ink, navy is the only
-   secondary hue (links only), tan/cream are neutrals. */
+   secondary hue (links only), tan/cream are neutrals. The one exception is the
+   Woodlands Trail patrol and branch card rules, which need their own colors. */
 :root {
   --red: #ba262d;        /* Pantone 1795 — primary */
   --brown: #876237;      /* Pantone 7575 — primary */
@@ -11,6 +12,11 @@
   --navy: #003b59;       /* Pantone 302 — link color only */
   --cream: #faf7f2;
   --ink: #241d15;
+  --tl-green-7495: #728e38;
+  --tl-orange-137: #f49322;
+  --tl-blue-7468: #005c85;
+  --tl-maroon-188: #6c162b;
+  --tl-true-black: #010101;
 
   --max: 1180px;
   --section-pad: 5.5rem;
@@ -190,6 +196,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .advancement-trail { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto 2.5rem; }
 .card-surface { background: #fff; border-radius: 4px; padding: 2rem 2.25rem; box-shadow: 0 8px 22px #0000000d; }
 .card h3:first-child, .card h2:first-child { margin-top: 0; }
+/* Woodlands Trail patrol and branch cards: each has its own color, from the
+   official Trail Life USA swatches (info.traillifeusa.com/field-branding).
+   The palette has no true yellow, so Science and Technology uses 137. */
+.card.branch-heritage { border-top-color: var(--brown); }      /* Pantone 7575 */
+.card.branch-hobbies { border-top-color: var(--tl-true-black); }
+.card.branch-life-skills { border-top-color: var(--tl-maroon-188); }
+.card.branch-outdoor-skills { border-top-color: var(--tl-blue-7468); }
+.card.branch-science-technology { border-top-color: var(--tl-orange-137); }
+.card.branch-sports-fitness { border-top-color: var(--tl-green-7495); }
+.card.branch-values { border-top-color: var(--red); }          /* Pantone 1795 */
+.card.patrol-fox { border-top-color: var(--tl-green-7495); }
+.card.patrol-hawk { border-top-color: var(--tl-orange-137); }
+.card.patrol-mountain-lion { border-top-color: var(--tl-blue-7468); }
 .text-accent { color: var(--accent); }
 .patrol-copy p:first-child { margin-top: 0; }
 .patrol-copy p:last-child { margin-bottom: 0; }

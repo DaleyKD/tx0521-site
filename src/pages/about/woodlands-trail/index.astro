@@ -7,8 +7,10 @@ import JoinCta from '../../../components/JoinCta.astro';
 const patrols = [
   {
     name: 'Fox Patrol',
+    key: 'fox',
     age: 'Ages 5–6',
     image: '/images/programs/wt-fox-patrol.svg',
+    imageSize: { width: 395, height: 354 },
     award: '/images/programs/wt-fox-forest-award.svg',
     html:
       '<p>The youngest of the troop, Foxes are full of energy and joy. Everything is still so new and wondrous.</p>' +
@@ -17,18 +19,22 @@ const patrols = [
   },
   {
     name: 'Hawk Patrol',
+    key: 'hawk',
     age: 'Ages 7–8',
     image: '/images/programs/wt-hawk-patrol.svg',
+    imageSize: { width: 394, height: 249 },
     award: '/images/programs/wt-hawk-forest-award.svg',
     html:
       '<p>Hawks are starting to get their feet under them. They are learning social skills, developing better self-control, and have a better attention span. They want to solve bigger, more complex problems.</p>' +
-      '<p class="text-accent">With a desire to contribute, Hawks can help guide Foxes and teach new Trailmen some of the joining requirements, like the oath.</p>' +
-      '<p class="text-accent">Hawks are only permitted to attend overnight campouts with a parent or guardian.</p>',
+      '<p>With a desire to contribute, Hawks can help guide Foxes and teach new Trailmen some of the joining requirements, like the oath.</p>' +
+      '<p>Hawks are only permitted to attend overnight campouts with a parent or guardian.</p>',
   },
   {
     name: 'Mountain Lion Patrol',
+    key: 'mountain-lion',
     age: 'Ages 9–10',
     image: '/images/programs/wt-mountain-lion-patrol.svg',
+    imageSize: { width: 394, height: 298 },
     award: '/images/programs/wt-mountain-lion-forest-award.svg',
     html:
       '<p>Within the Woodlands Trail, the Mountain Lions are the oldest and are looked up to by the Foxes and Hawks. They have more responsibilities and are expected to be good examples for the younger members.</p>' +
@@ -39,13 +45,13 @@ const patrols = [
 ];
 
 const branches = [
-  { name: 'Heritage', text: "An exploration of American Heritage, Christian Heritage, and a boy's own family heritage, emphasizing the finest traditions of the heritage we obtain from our forefathers." },
-  { name: 'Hobbies', text: 'An exploration of various indoor and outdoor hobbies that demand varying levels of knowledge, skill, or aptitude.' },
-  { name: 'Life Skills', text: 'Teaching life lessons ranging from practical to higher-level interpersonal skill sets.' },
-  { name: 'Outdoor Skills', text: 'Gaining a basic understanding of woodcraft, hiking, exploration, and camping skills.' },
-  { name: 'Science and Technology', text: 'An exploration of physical and natural science concerning our created world.' },
-  { name: 'Sports and Fitness', text: 'Having fun in the outdoors with sports and other activities.' },
-  { name: 'Values', text: "Instilling Bible-based values within the boys, with a central focus on teachings of the Christian faith." },
+  { name: 'Heritage', key: 'heritage', text: "An exploration of American Heritage, Christian Heritage, and a boy's own family heritage, emphasizing the finest traditions of the heritage we obtain from our forefathers." },
+  { name: 'Hobbies', key: 'hobbies', text: 'An exploration of various indoor and outdoor hobbies that demand varying levels of knowledge, skill, or aptitude.' },
+  { name: 'Life Skills', key: 'life-skills', text: 'Teaching life lessons ranging from practical to higher-level interpersonal skill sets.' },
+  { name: 'Outdoor Skills', key: 'outdoor-skills', text: 'Gaining a basic understanding of woodcraft, hiking, exploration, and camping skills.' },
+  { name: 'Science and Technology', key: 'science-technology', text: 'An exploration of physical and natural science concerning our created world.' },
+  { name: 'Sports and Fitness', key: 'sports-fitness', text: 'Having fun in the outdoors with sports and other activities.' },
+  { name: 'Values', key: 'values', text: "Instilling Bible-based values within the boys, with a central focus on teachings of the Christian faith." },
 ];
 ---
 <PageLayout
@@ -68,13 +74,13 @@ const branches = [
     <h2>Age-Based Patrols</h2>
     <div class="card-grid card-grid-3">
       {patrols.map((p) => (
-        <Card>
+        <Card class={`patrol-${p.key}`}>
           <div class="card-header">
             <div>
               <h3>{p.name}</h3>
               <p class="eyebrow-label">{p.age}</p>
             </div>
-            <img class="card-header-icon" src={p.image} alt={`${p.name} badge`} loading="lazy" />
+            <img class="card-header-icon" src={p.image} alt={`${p.name} badge`} {...p.imageSize} loading="lazy" />
           </div>
           <div class="patrol-copy" set:html={p.html} />
         </Card>
@@ -86,7 +92,7 @@ const branches = [
     <h2>The Joining Award</h2>
     <div class="prose">
       <div class="badge-row">
-        {patrols.map((p) => <img src={p.award} alt={`${p.name} Joining Award`} loading="lazy" />)}
+        {patrols.map((p) => <img src={p.award} alt={`${p.name} Joining Award`} width="500" height="420" loading="lazy" />)}
       </div>
       <p>Also known as the branch patch, the Joining Award is worn proudly by Trailmen upon completing the following core steps:</p>
       <ul>
@@ -100,7 +106,7 @@ const branches = [
     </div>
   </Section>
 
-  <Section tone="light" class="centered-heading">
+  <Section tone="light" class="centered-heading" id="branches">
     <h2>The Seven Branches</h2>
     <div class="prose">
       <img class="section-icon" src="/images/programs/wt-branch-patch.svg" alt="Branches patch" loading="lazy" />
@@ -108,7 +114,7 @@ const branches = [
     </div>
     <div class="card-grid card-grid-3">
       {branches.map((b) => (
-        <Card variant="surface">
+        <Card variant="surface" class={`branch-${b.key}`}>
           <h3>{b.name}</h3>
           <p>{b.text}</p>
         </Card>
