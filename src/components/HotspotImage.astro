@@ -27,7 +27,7 @@ const { src, alt, width, height, hotspots } = Astro.props;
       <button type="button" class="hotspot-dot" data-placement={h.placement} style={`left:${h.left}%;top:${h.top}%`} aria-expanded="false" aria-label={h.title}>
         <span class="hotspot-pulse" aria-hidden="true" />
         <svg class="hotspot-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M12 5v14M5 12h14" stroke-width="2.5" stroke-linecap="round" />
         </svg>
         <div class="hotspot-popover" role="tooltip">
           <p class="hotspot-popover-title">{h.title}</p>
