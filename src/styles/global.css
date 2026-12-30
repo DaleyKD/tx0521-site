@@ -1,42 +1,82 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
-/* ---- Trail Life USA approved brand palette (2024 Brand Standards & Style Guide) ----
-   Kept deliberately narrow: red + brown do the work of accent/ink, navy is the only
-   secondary hue (links only), tan/cream are neutrals. The one exception is the
-   Woodlands Trail patrol and branch card rules, which need their own colors. */
+/* ---- Colors ----
+   Hex and rgb() values live only in this block; everything else uses var().
+   Layer 1 names what a color is. Layer 2 names what it is used for.
+   Pantone numbers are from the Trail Life USA brand swatches:
+   info.traillifeusa.com/field-branding */
 :root {
-  --red: #ba262d;        /* Pantone 1795 — primary */
-  --brown: #876237;      /* Pantone 7575 — primary */
-  --brown-dark: #3e2e18; /* Pantone 462 */
-  --tan: #d8ccb7;        /* Pantone 7502 */
-  --navy: #003b59;       /* Pantone 302 — link color only */
+  /* Layer 1: neutrals */
+  --white: #fff;
+  --black: #010101;        /* True Black */
+  --ink: #241d15;          /* body text */
+  --gray-dark: #4d4d4f;    /* True Black, 80% */
+  --gray: #77787b;         /* True Black, 65% */
+  --gray-light: #ddd;
+  --gray-lighter: #ececec;
+  --stone: #d7d2c8;
+  --stone-light: #e5e0d8;
+  --parchment: #f2ece0;
   --cream: #faf7f2;
-  --ink: #241d15;
-  --tl-green-7495: #728e38;
-  --tl-orange-137: #f49322;
-  --tl-blue-7468: #005c85;
-  --tl-maroon-188: #6c162b;
-  --tl-true-black: #010101;
+  --cream-yellow: #faf1d8;
 
+  /* Layer 1: hues */
+  --red: #ba262d;          /* Pantone 1795, primary */
+  --red-dark: #8f1e24;
+  --maroon: #6c162b;       /* Pantone 188 */
+  --orange: #f49322;       /* Pantone 137 */
+  --brown: #876237;        /* Pantone 7575, primary */
+  --brown-dark: #3e2e18;   /* Pantone 462 */
+  --tan: #d8ccb7;          /* Pantone 7502 */
+  --olive: #728e38;        /* Pantone 7495 */
+  --blue: #005c85;         /* Pantone 7468 */
+  --navy: #003b59;         /* Pantone 302 */
+
+  /* Layer 1: see-through blacks for shadows and overlays */
+  --black-alpha-05: #0000000d;
+  --black-alpha-13: #0002;
+  --black-alpha-18: rgb(0 0 0 / .18);
+  --black-alpha-22: rgb(0 0 0 / .22);
+  --black-alpha-30: rgb(0 0 0 / .3);
+  --black-alpha-35: rgb(0 0 0 / .35);
+  --brown-black-alpha-72: rgb(10 7 4 / .72);
+  --ink-alpha-80: rgb(36 29 21 / .8);
+
+  /* Program identity colors, applied via the .theme-* body classes below.
+     Woodlands Trail green was sampled from tx0521.org, the Adventurers blues
+     come from adv-logo.svg, and Navigators uses True Black 80%. */
+  --wt-green: #1f4b3a;
+  --wt-green-tint: #9fd8c2;
+  --nav-slate: var(--gray-dark);
+  --nav-slate-tint: #c9cbce;
+  --adv-blue: #045099;
+  --adv-blue-tint: #8fc7e5;
+
+  /* Layer 2: Woodlands Trail frontiers */
+  --frontier-heritage: var(--brown);
+  --frontier-hobbies: var(--black);
+  --frontier-life-skills: var(--maroon);
+  --frontier-outdoor-skills: var(--blue);
+  --frontier-science-tech: var(--orange);
+  --frontier-sports-fitness: var(--olive);
+  --frontier-values: var(--red);
+
+  /* Layer 2: Woodlands Trail patrols */
+  --patrol-fox: var(--frontier-sports-fitness);
+  --patrol-hawk: var(--frontier-science-tech);
+  --patrol-mountain-lion: var(--frontier-outdoor-skills);
+
+  /* Layer 2: page accent, overridden per program. Everything else stays on --red. */
+  --accent: var(--red);
+  --accent-tint: var(--tan);
+  --hero-tone: var(--brown-dark);
+
+  /* Layout and type */
   --max: 1180px;
   --section-pad: 5.5rem;
   --section-pad-mobile: 3.25rem;
   --font-body: 'Open Sans', Arial, sans-serif;
   --font-serif: 'PT Serif', Georgia, serif;
-
-  /* Per-program identity colors, sampled from each program's own badge/page on
-     tx0521.org (Woodlands Trail green, Navigators gray, Adventurers blue). Applied
-     via the .theme-* body classes below — everything else stays on --red. */
-  --wt-green: #1f4b3a;
-  --wt-green-tint: #9fd8c2;
-  --nav-slate: #53565a;
-  --nav-slate-tint: #c9cbce;
-  --adv-blue: #045099;
-  --adv-blue-tint: #8fc7e5;
-
-  --accent: var(--red);
-  --accent-tint: var(--tan);
-  --hero-tone: var(--brown-dark);
 }
 
 .theme-green { --accent: var(--wt-green); --accent-tint: var(--wt-green-tint); --hero-tone: var(--wt-green); }
@@ -45,7 +85,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.75; background: #fff; display: flex; flex-direction: column; min-height: 100vh; }
+body { margin: 0; color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.75; background: var(--white); display: flex; flex-direction: column; min-height: 100vh; }
 main { flex: 1 0 auto; }
 h1, h2, h3 { font-family: var(--font-body); font-weight: 800; line-height: 1.15; margin: 0 0 .65rem; letter-spacing: .01em; color: var(--brown-dark); }
 h1 { font-size: clamp(2.6rem, 5vw, 5rem); }
@@ -57,7 +97,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .sr-only { clip: rect(0,0,0,0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
 
 /* ---- Header / Navigation ---- */
-.site-header { background: #fff; position: relative; z-index: 10; border-bottom: 3px solid var(--red); }
+.site-header { background: var(--white); position: relative; z-index: 10; border-bottom: 3px solid var(--red); }
 .header-inner { width: min(var(--max), 94vw); margin: auto; min-height: 98px; display: flex; align-items: center; justify-content: space-between; }
 .brand img { width: 230px; height: auto; display: block; }
 .brand-mobile { display: none !important; }
@@ -65,7 +105,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .primary-nav li { position: relative; }
 .primary-nav a, .primary-nav span { display: block; color: var(--brown-dark); text-decoration: none; font-size: .95rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .primary-nav a:hover, .primary-nav a[aria-current=page] { color: var(--red); }
-.submenu { position: absolute; left: -1rem; top: 100%; width: 240px; padding: .65rem 0 !important; margin: 0 !important; list-style: none; background: #fff; border-top: 3px solid var(--red); box-shadow: 0 10px 24px #0002; display: none; }
+.submenu { position: absolute; left: -1rem; top: 100%; width: 240px; padding: .65rem 0 !important; margin: 0 !important; list-style: none; background: var(--white); border-top: 3px solid var(--red); box-shadow: 0 10px 24px var(--black-alpha-13); display: none; }
 .has-menu:hover > .submenu, .has-menu:focus-within > .submenu, .has-menu.expanded > .submenu { display: block; }
 .submenu a, .submenu span { padding: .55rem 1.1rem; font-size: .85rem; font-weight: 400; text-transform: none; letter-spacing: .01em; }
 .submenu-button { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--brown); cursor: pointer; padding: .2rem; margin-left: .15rem; }
@@ -93,40 +133,40 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .menu-button span:not(.sr-only) { display: block; width: 25px; height: 2px; background: var(--red); margin: 5px; }
 
 /* ---- Hero ---- */
-.hero { min-height: 620px; display: grid; place-items: center; color: #fff; text-align: center; background: linear-gradient(rgba(10,7,4,.72), rgba(10,7,4,.72)), url('/images/hero-mountains.png') center 46%/cover; }
+.hero { min-height: 620px; display: grid; place-items: center; color: var(--white); text-align: center; background: linear-gradient(var(--brown-black-alpha-72), var(--brown-black-alpha-72)), url('/images/hero-mountains.png') center 46%/cover; }
 .hero-inner { max-width: 860px; padding: var(--section-pad) 1.5rem; }
 .kicker { font-family: var(--font-serif); font-style: italic; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-tint); margin-bottom: .5rem; font-size: .95rem; }
-.hero h1 { color: #fff; font-weight: 800; }
+.hero h1 { color: var(--white); font-weight: 800; }
 .hero blockquote { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(1.2rem, 2.2vw, 1.65rem); line-height: 1.55; margin: 1rem auto 2rem; max-width: 780px; }
 .hero cite { display: block; font-family: var(--font-body); font-style: normal; font-size: .95rem; margin-top: 1rem; letter-spacing: .05em; color: var(--tan); }
 
 /* Buttons: hover is a simple, predictable darken/lighten — no border-color swap, no
    see-through state, so it never disappears against a busy background. */
-.button { background: var(--red); color: #fff; display: inline-block; font-size: .88rem; font-weight: 700; padding: .85rem 1.9rem; text-decoration: none; text-transform: uppercase; letter-spacing: .05em; border: 2px solid var(--red); border-radius: 2px; transition: background-color .15s ease; }
-.button:hover { background: #8f1e24; border-color: #8f1e24; }
-.button-light { background: #fff; color: var(--brown-dark); border-color: #fff; }
+.button { background: var(--red); color: var(--white); display: inline-block; font-size: .88rem; font-weight: 700; padding: .85rem 1.9rem; text-decoration: none; text-transform: uppercase; letter-spacing: .05em; border: 2px solid var(--red); border-radius: 2px; transition: background-color .15s ease; }
+.button:hover { background: var(--red-dark); border-color: var(--red-dark); }
+.button-light { background: var(--white); color: var(--brown-dark); border-color: var(--white); }
 .button-light:hover { background: var(--tan); border-color: var(--tan); color: var(--brown-dark); }
 
 /* ---- Adventure > Character > Leadership banner ---- */
-.message-banner { background: var(--brown-dark); color: #fff; min-height: 170px; display: grid; place-items: center; text-align: center; padding: 2rem; }
-.message-banner h2 { color: #fff; font-weight: 700; letter-spacing: .03em; }
+.message-banner { background: var(--brown-dark); color: var(--white); min-height: 170px; display: grid; place-items: center; text-align: center; padding: 2rem; }
+.message-banner h2 { color: var(--white); font-weight: 700; letter-spacing: .03em; }
 .message-banner span { color: var(--red); }
 
 /* ---- Christ-Centered / Boy-Focused pillars ----
    Solid brand-color panels, not photos: guarantees WCAG contrast for the headline
    text and avoids repeating the hero photo. */
 .pillars { display: grid; grid-template-columns: 1fr 1fr; }
-.pillar { min-height: 300px; display: grid; place-items: center; padding: 2rem; color: #fff; text-align: center; }
+.pillar { min-height: 300px; display: grid; place-items: center; padding: 2rem; color: var(--white); text-align: center; }
 .pillar.christ { background: var(--red); }
 .pillar.boy { background: var(--navy); }
-.pillar h2 { font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 800; color: #fff; text-transform: uppercase; }
+.pillar h2 { font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 800; color: var(--white); text-transform: uppercase; }
 
 /* ---- Generic Section component: every tone gets identical top/bottom padding ---- */
-.tl-section.tone-light { background: #fff; }
+.tl-section.tone-light { background: var(--white); }
 .tl-section.tone-cream { background: var(--cream); }
-.tl-section.tone-dark { background: var(--hero-tone); color: #f2ece0; }
+.tl-section.tone-dark { background: var(--hero-tone); color: var(--parchment); }
 .tl-section.tone-dark .card { border-top-color: var(--accent-tint); }
-.tl-section.tone-dark h2, .tl-section.tone-dark h3 { color: #fff; }
+.tl-section.tone-dark h2, .tl-section.tone-dark h3 { color: var(--white); }
 .tl-section-inner { width: min(var(--max), 90vw); margin: 0 auto; padding: var(--section-pad) 0; }
 .tl-section.narrow .tl-section-inner { max-width: 700px; text-align: center; }
 /* Cuts just the top padding, e.g. right under a page-hero where the full
@@ -152,12 +192,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   border: none;
   border-radius: 50%;
   background: var(--red);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+  color: var(--white);
+  box-shadow: 0 4px 14px var(--black-alpha-30);
   cursor: pointer;
   transition: background-color .15s ease, opacity .15s ease;
 }
-#scroll-to-top:hover { background: #8f1e24; }
+#scroll-to-top:hover { background: var(--red-dark); }
 #scroll-to-top[hidden] { display: none; }
 /* Same width constraint, usable directly on an element inside a full-width section. */
 .prose { max-width: 700px; margin: 0 auto 2.5rem; }
@@ -194,21 +234,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .badge-row { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
 .badge-row img { height: 96px; width: auto; }
 .advancement-trail { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto 2.5rem; }
-.card-surface { background: #fff; border-radius: 4px; padding: 2rem 2.25rem; box-shadow: 0 8px 22px #0000000d; }
+.card-surface { background: var(--white); border-radius: 4px; padding: 2rem 2.25rem; box-shadow: 0 8px 22px var(--black-alpha-05); }
 .card h3:first-child, .card h2:first-child { margin-top: 0; }
-/* Woodlands Trail patrol and branch cards: each has its own color, from the
-   official Trail Life USA swatches (info.traillifeusa.com/field-branding).
-   The palette has no true yellow, so Science and Technology uses 137. */
-.card.branch-heritage { border-top-color: var(--brown); }      /* Pantone 7575 */
-.card.branch-hobbies { border-top-color: var(--tl-true-black); }
-.card.branch-life-skills { border-top-color: var(--tl-maroon-188); }
-.card.branch-outdoor-skills { border-top-color: var(--tl-blue-7468); }
-.card.branch-science-technology { border-top-color: var(--tl-orange-137); }
-.card.branch-sports-fitness { border-top-color: var(--tl-green-7495); }
-.card.branch-values { border-top-color: var(--red); }          /* Pantone 1795 */
-.card.patrol-fox { border-top-color: var(--tl-green-7495); }
-.card.patrol-hawk { border-top-color: var(--tl-orange-137); }
-.card.patrol-mountain-lion { border-top-color: var(--tl-blue-7468); }
+/* Woodlands Trail patrol and branch cards: each has its own top border color. */
+.card.branch-heritage { border-top-color: var(--frontier-heritage); }
+.card.branch-hobbies { border-top-color: var(--frontier-hobbies); }
+.card.branch-life-skills { border-top-color: var(--frontier-life-skills); }
+.card.branch-outdoor-skills { border-top-color: var(--frontier-outdoor-skills); }
+.card.branch-science-technology { border-top-color: var(--frontier-science-tech); }
+.card.branch-sports-fitness { border-top-color: var(--frontier-sports-fitness); }
+.card.branch-values { border-top-color: var(--frontier-values); }
+.card.patrol-fox { border-top-color: var(--patrol-fox); }
+.card.patrol-hawk { border-top-color: var(--patrol-hawk); }
+.card.patrol-mountain-lion { border-top-color: var(--patrol-mountain-lion); }
 .text-accent { color: var(--accent); }
 .patrol-copy p:first-child { margin-top: 0; }
 .patrol-copy p:last-child { margin-bottom: 0; }
@@ -225,16 +263,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .value-card h3 { color: var(--brown); font-size: 1.05rem; text-transform: uppercase; letter-spacing: .04em; }
 .value-card p { font-size: .95rem; }
 
-.join { background: var(--brown-dark); color: #fff; text-align: center; padding: var(--section-pad) 1.5rem; }
+.join { background: var(--brown-dark); color: var(--white); text-align: center; padding: var(--section-pad) 1.5rem; }
 .join > div { max-width: 730px; margin: auto; }
-.join h2 { color: #fff; font-weight: 700; }
+.join h2 { color: var(--white); font-weight: 700; }
 
 /* ---- About page hero ---- */
-.page-hero { height: 320px; position: relative; overflow: hidden; display: grid; place-items: center; color: #fff; text-align: center; background: var(--hero-tone); }
+.page-hero { height: 320px; position: relative; overflow: hidden; display: grid; place-items: center; color: var(--white); text-align: center; background: var(--hero-tone); }
 .page-hero-bg { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: .3; }
 .page-hero div { position: relative; }
-.page-hero h1 { color: #fff; font-weight: 800; }
-.page-hero-badge { display: block; margin: 1rem auto 0; height: 90px; width: 90px; object-fit: contain; background: #fff; border-radius: 50%; padding: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.page-hero h1 { color: var(--white); font-weight: 800; }
+.page-hero-badge { display: block; margin: 1rem auto 0; height: 90px; width: 90px; object-fit: contain; background: var(--white); border-radius: 50%; padding: 10px; box-shadow: 0 4px 14px var(--black-alpha-35); }
 
 .history .tl-section-inner { display: grid; grid-template-columns: 31% 1fr; gap: 9%; }
 
@@ -246,13 +284,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .leaders-section .tl-section-inner > h2 { text-align: center; margin-bottom: 2.5rem; }
 .leaders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 2.5rem; }
 .leader { text-align: center; background: var(--cream); border-top: 4px solid var(--red); border-radius: 0 0 6px 6px; padding: 2rem 1.5rem 1.75rem; }
-.leader .leader-photo { width: 160px; height: 160px; margin: 0 auto 1.2rem; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 0 0 3px var(--tan); }
+.leader .leader-photo { width: 160px; height: 160px; margin: 0 auto 1.2rem; border-radius: 50%; overflow: hidden; border: 4px solid var(--white); box-shadow: 0 0 0 3px var(--tan); }
 .leader .leader-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .leader .leader-photo { padding: 0; background: none; cursor: zoom-in; display: block; }
-.lightbox { padding: 0; border: 6px solid #fff; border-radius: 8px; background: #fff; max-width: 90vw; overflow: visible; }
-.lightbox::backdrop { background: rgb(36 29 21 / .8); }
+.lightbox { padding: 0; border: 6px solid var(--white); border-radius: 8px; background: var(--white); max-width: 90vw; overflow: visible; }
+.lightbox::backdrop { background: var(--ink-alpha-80); }
 .lightbox img { display: block; width: min(400px, 80vw); height: auto; border-radius: 3px; cursor: zoom-out; }
-.lightbox-close { position: absolute; top: -18px; right: -18px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--red); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.lightbox-close { position: absolute; top: -18px; right: -18px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--red); color: var(--white); font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .leader h3 { margin-bottom: .1rem; color: var(--brown-dark); }
 .eyebrow-label { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; margin-bottom: 1rem; }
 .leader-bio { white-space: pre-line; text-align: left; font-size: .93rem; }
@@ -265,36 +303,36 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .dues ul { padding-left: 1.2rem; margin-top: -.5rem; margin-bottom: 1.2rem; }
 
 .oath-section .tl-section-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-.oath-section h2 { color: #fff; }
-.oath-section p { color: #f2ece0; }
+.oath-section h2 { color: var(--white); }
+.oath-section p { color: var(--parchment); }
 
-.site-footer { background: var(--navy); color: #fff; text-align: center; padding: 1.75rem; }
+.site-footer { background: var(--navy); color: var(--white); text-align: center; padding: 1.75rem; }
 .site-footer p { margin: 0; font-size: .78rem; }
 .site-footer a { color: var(--tan); }
 
 /* ---- Calendar (FullCalendar, themed to the brand palette) ---- */
-.calendar-intro { margin: 1.25rem 0 0; color: #77787b; /* True Black, 65% */ font-size: .85rem; text-align: center; }
+.calendar-intro { margin: 1.25rem 0 0; color: var(--gray); font-size: .85rem; text-align: center; }
 /* v7's "classic" theme renamed every custom property from --fc-* to
    --fc-classic-* and consolidated button/event coloring down to a handful of
    semantic variables (base + "strong" hover/active variant) instead of
    separate bg/border/hover/active properties per state. See
    node_modules/fullcalendar/themes/classic/palette.css for the full set. */
 #troop-calendar {
-  --fc-classic-background: #fff;
-  --fc-classic-border: #e5e0d8;
-  --fc-classic-strong-border: #d8ccb7;
+  --fc-classic-background: var(--white);
+  --fc-classic-border: var(--stone-light);
+  --fc-classic-strong-border: var(--tan);
   --fc-classic-foreground: var(--ink);
-  --fc-classic-today: #faf1d8;
+  --fc-classic-today: var(--cream-yellow);
   --fc-classic-button: var(--red);
   --fc-classic-button-border: var(--red);
-  --fc-classic-button-strong: #8f1e24;
-  --fc-classic-button-strong-border: #8f1e24;
-  --fc-classic-button-foreground: #fff;
+  --fc-classic-button-strong: var(--red-dark);
+  --fc-classic-button-strong-border: var(--red-dark);
+  --fc-classic-button-foreground: var(--white);
   /* Themes every event uniformly — both the solid "block" bars used for
      all-day/multi-day events AND the dot used for normal timed events in
      month view derive their color from this single pair. */
   --fc-classic-event: var(--navy);
-  --fc-classic-event-contrast: #fff;
+  --fc-classic-event-contrast: var(--white);
   font-family: var(--font-body);
 }
 /* v7's internal class names are randomly hashed per build (e.g. "fc-classic-AVD"),
@@ -312,10 +350,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   position: absolute;
   z-index: 100;
   max-width: 300px;
-  background: #fff;
+  background: var(--white);
   border-top: 4px solid var(--navy);
   border-radius: 4px;
-  box-shadow: 0 12px 28px rgba(0,0,0,.18);
+  box-shadow: 0 12px 28px var(--black-alpha-18);
   padding: 1rem 1.2rem;
   font-size: .9rem;
   line-height: 1.5;
@@ -344,9 +382,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   font-weight: 400;
   color: var(--ink);
   padding: .65rem .75rem;
-  border: 1px solid #d7d2c8;
+  border: 1px solid var(--stone);
   border-radius: 4px;
-  background: #fff;
+  background: var(--white);
 }
 #contact-form input:focus, #contact-form textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
 #contact-form textarea { resize: vertical; }
@@ -373,13 +411,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 2px solid #fff;
+  border: 2px solid var(--white);
   border-radius: 50%;
   background: var(--navy);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+  box-shadow: 0 1px 4px var(--black-alpha-35);
   cursor: pointer;
 }
 .hotspot-icon { position: relative; z-index: 1; width: 14px; height: 14px; }
+.hotspot-icon path { stroke: var(--white); }
 .hotspot-dot:hover, .hotspot-dot:focus-visible, .hotspot-dot[aria-expanded='true'] { z-index: 5; }
 .hotspot-pulse {
   position: absolute;
@@ -399,11 +438,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   width: 220px;
   max-width: 62vw;
   padding: .75rem .9rem;
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   text-align: left;
   border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+  box-shadow: 0 8px 22px var(--black-alpha-22);
   opacity: 0;
   pointer-events: none;
   transition: opacity .15s ease;
@@ -445,11 +484,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   .brand-mobile { display: block !important; width: 52px !important; }
   .menu-button { display: block; }
   .header-social { display: none; }
-  .primary-nav { display: none; position: absolute; left: 0; right: 0; top: 72px; background: #fff; border-top: 1px solid #ddd; padding: 1rem 6vw 1.5rem; box-shadow: 0 12px 16px #0002; }
+  .primary-nav { display: none; position: absolute; left: 0; right: 0; top: 72px; background: var(--white); border-top: 1px solid var(--gray-light); padding: 1rem 6vw 1.5rem; box-shadow: 0 12px 16px var(--black-alpha-13); }
   .primary-nav.open { display: block; }
   .primary-nav > ul { display: block; }
   .primary-nav li { display: block; }
-  .primary-nav > ul > li { border-bottom: 1px solid #ececec; padding: .2rem 0; }
+  .primary-nav > ul > li { border-bottom: 1px solid var(--gray-lighter); padding: .2rem 0; }
   .primary-nav a, .primary-nav span { font-size: .88rem; padding: .55rem 0; }
   .primary-nav li.has-menu { display: flex; flex-wrap: wrap; align-items: center; }
   .menu-row { flex: 1 1 auto; }
